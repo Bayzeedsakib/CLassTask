@@ -1,0 +1,72 @@
+﻿@model CLassTask.Models.Home.RegistrationModel
+
+@{
+    bool CheckGender(string gn)
+    {
+        if(Model.Gender != null && Model.Gender.Equals(gn))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    bool CheckDepartment(string dp)
+    {
+        if(Model.Department != null && Model.Department.Equals(dp))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    bool CheckHobbies(string hb)
+    {
+        if(Model.Hobbies != null)
+        {
+            foreach(var item in Model.Hobbies)
+            {
+                if(item.Equals(hb))
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+
+<form method="post" action="/LoginModel/Registration">
+    <input type="text" name="Name" value="@Model.Name" placeholder="Enter your name"/> <br />
+    <span class="text-danger">@Html.ValidationMessage("Name")</span> <br />
+
+    <input type="text" name="Email" value="@Model.Email" placeholder="Enter your email" /> <br />
+    <span class="text-danger">@Html.ValidationMessage("Email")</span> <br />
+
+    <label><h5>Gender:</h5></label> </br>
+    <input type="radio" name="Gender" checked="@CheckGender("Male")" value="Male" /> Male <br />
+    <input type="radio" name="Gender" checked="@CheckGender("Female")" value="Female" /> Female <br />
+    <span class="text-danger">@Html.ValidationMessage("Gender")</span> <br />
+
+    <label><h5>Department:</h5></label> <br />
+    <input type="radio" name="Department" checked="@CheckDepartment("CSE")" value="CSE"/> CSE <br />
+    <input type="radio" name="Department" checked="@CheckDepartment("EEE")" value="EEE" /> EEE <br />
+    <input type="radio" name="Department" checked="@CheckDepartment("BBA")" value="BBA" /> BBA <br />
+    <input type="radio" name="Department" checked="@CheckDepartment("ENGLISH")" value="ENGLISH" /> ENGLISH <br />
+    <span class="text-danger">@Html.ValidationMessage("Department")</span> <br />
+
+    <label for="hobbies"><h5>Choose a hobbie:</h5></label>
+    <input type="checkbox" checked="@CheckHobbies("Cricket")" name="Hobbies[]" value="Cricket"/> Cricket
+    <input type="checkbox" checked="@CheckHobbies("Football")" name="Hobbies[]" value="Football" /> Football
+    <input type="checkbox" checked="@CheckHobbies("Badminton")" name="Hobbies[]" value="Badminton" /> Badminton
+    <span class="text-danger">@Html.ValidationMessage("Hobbies[]")</span> <br />
+
+
+    <label><h5>Roll:</h5></label> <br />
+    <input type="number" value="@Model.Roll" name="Roll", min="1", max="40"/> <br />
+    <br />
+    <span class="text-danger">@Html.ValidationMessage("Roll")</span> <br />
+
+    <button type="submit" style="color:red">Registration</button> <br />
+
+    @Html.ValidationSummary()
+
+</form>

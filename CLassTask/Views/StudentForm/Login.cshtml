@@ -1,0 +1,26 @@
+﻿<form method="post" action="/StudentForm/Login">
+    <h1>Login</h1> <br />
+    <input type="text" name="Name" placeholder="Enter your name" /> <br /> <br />
+    <span class="text-danger">@Html.ValidationMessage("Name")</span> <br />
+    <input type="text" name="Id" placeholder="xx-xxxxx-x" /> <br /> <br />
+    <span class="text-danger">@Html.ValidationMessage("Id")</span> <br />
+    <input type="date" name="DOB" placeholder="dd-mm-yyyy" /> <br />
+    <span class="text-danger">@Html.ValidationMessage("DOB")</span> <br />
+    <br />
+    <input type="text" name="Email" placeholder="Enter your email" /> <br />
+    <br />
+    <span class="text-danger">@Html.ValidationMessage("Email")</span> <br />
+
+    <button type="submit" style="color:red">Login</button>
+
+    @if (TempData["Message"] != null)
+    {
+        <div style="color:green; font-weight:bold;">
+            @TempData["Message"]
+        </div>
+    }
+
+    
+</form>
+
+

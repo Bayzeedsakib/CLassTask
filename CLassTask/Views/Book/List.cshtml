@@ -1,0 +1,7 @@
+﻿@model List<Book>
+
+@foreach(var item in Model)
+{
+    <p>@item.Id, @item.Title, @item.Author, @item.Category</p> <br/>
+}
+

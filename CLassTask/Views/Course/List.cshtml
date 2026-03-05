@@ -1,0 +1,10 @@
+﻿@model List<Course>
+
+@foreach(var item in Model)
+{
+    <p>Id:@item.Id: @item.Title</p>
+   
+    <p>Semester: @item.Semester</p>
+    <p>Credit: @item.Credit</p>
+}
+

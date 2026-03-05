@@ -1,0 +1,37 @@
+﻿@model List<Employee>
+
+<table border="1" cellpadding="9">
+    <tr>
+        <th>Name</th>
+        <th>Salary</th>
+        <th>Designation</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Salary</td>
+            <td>@item.Designation</td>
+        </tr>
+
+        <td style="color:@(item.Salary > 50000 ? "green" : "black")">
+            @item.Salary
+        </td>
+
+        <td style="font-weight:@(item.Designation == "Manager" ? "bold" : "normal")">
+            @item.Designation
+        </td>
+       
+
+        
+    }
+</table>
+<hr />
+
+@* <p>Total employees: @Model.Count</p> *@
+
+<p>@(Model.Count > 0 ? "Total employees: " + Model.Count : "No employees found")</p>
+
+
+

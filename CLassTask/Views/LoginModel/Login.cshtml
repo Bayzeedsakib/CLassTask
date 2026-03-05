@@ -1,0 +1,23 @@
+﻿<form method="post" action="/LoginModel/Login">
+
+    <input type="text" name="Name" placeholder="Enter Name"/>
+    <br />
+    <br />
+
+    <input type="text" name="Pass" placeholder="Enter Password"/>
+    <br />
+    <br />
+
+    <button type="submit" style="color:red">Login</button>
+
+    @if(TempData["Message"] != null)
+    {
+        <div style="color:green; font-weight:bold;">
+            @TempData["Message"]
+        </div>  
+    }
+    
+
+    @Html.ValidationSummary()
+
+</form>

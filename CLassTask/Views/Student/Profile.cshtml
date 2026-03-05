@@ -1,0 +1,19 @@
+﻿@model Student
+<h2>Student Profile</h2>
+
+<p>Name: @Model.Name</p>
+<p>Age: @Model.Age</p>
+<p>Department: @Model.Department</p>
+<p>Id: @Model.Id</p>
+<p>CGPA: @Model.CGPA</p>
+
+@if(Model.Age > 18 && Model.CGPA > 3.50)
+{
+    <h3>Status: Adult</h3>
+    <h3>Status: Excellent</h3>
+}
+else
+{
+    <h3>Status: Minor</h3>
+    <h3>Status: Average </h3>
+}
